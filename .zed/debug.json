@@ -1,0 +1,15 @@
+[
+    {
+        "label": "Build & Debug native binary",
+        "build": {
+            "command": "cargo",
+            "args": ["build"],
+        },
+        "args": ["e", "Cargo.toml"],
+        "program": "$ZED_WORKTREE_ROOT/target/debug/$ZED_CUSTOM_RUST_PACKAGE",
+        // sourceLanguages is required for CodeLLDB (not GDB) when using Rust
+        "sourceLanguages": ["rust"],
+        "request": "launch",
+        "adapter": "CodeLLDB",
+    },
+]
